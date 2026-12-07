@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050706">
+  <meta name="description" content="Een persoonlijk manifest over transparant, positief, creatief, bewust en met zorg werken.">
+  <title>Manifest — ontwerp voor verandering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --black: #050706;
+      --turquoise: #55f2d0;
+      --muted: #a4c9bf;
+      --line: rgba(85, 242, 208, .24);
+      --mono: "DM Mono", monospace;
+      --sans: "Manrope", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--black);
+      color: var(--turquoise);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { color: var(--black); background: var(--turquoise); }
+
+    .page {
+      width: min(100% - 48px, 1120px);
+      margin: 0 auto;
+    }
+    .masthead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--line);
+      font: 11px var(--mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .masthead span:last-child { color: var(--muted); }
+
+    .intro {
+      min-height: 490px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 88px 0 96px;
+      position: relative;
+    }
+    .eyebrow {
+      margin: 0 0 28px;
+      font: 12px var(--mono);
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    h1 {
+      max-width: 930px;
+      margin: 0;
+      font-size: clamp(4.5rem, 13.2vw, 11rem);
+      line-height: .82;
+      letter-spacing: -.105em;
+      font-weight: 700;
+    }
+    h1 span { display: block; }
+    h1 span:last-child { padding-left: clamp(0px, 12vw, 140px); }
+    .intro-note {
+      align-self: flex-end;
+      max-width: 240px;
+      margin: 48px 4% 0 0;
+      color: var(--muted);
+      font: 12px/1.7 var(--mono);
+    }
+
+    .manifest {
+      border-top: 1px solid var(--line);
+    }
+    .principle {
+      display: grid;
+      grid-template-columns: minmax(200px, .8fr) 1.2fr;
+      gap: clamp(32px, 8vw, 120px);
+      padding: clamp(42px, 7vw, 86px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .principle-heading { margin: 0; }
+    .number {
+      display: block;
+      margin-bottom: 24px;
+      color: var(--muted);
+      font: 12px var(--mono);
+      letter-spacing: .12em;
+    }
+    h2 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.8rem);
+      line-height: .98;
+      letter-spacing: -.07em;
+      font-weight: 600;
+    }
+    .copy {
+      max-width: 610px;
+      padding-top: 34px;
+      color: #d3e6e1;
+      font-size: clamp(1rem, 1.45vw, 1.2rem);
+      line-height: 1.85;
+      letter-spacing: -.025em;
+    }
+    .copy p { margin: 0; }
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 28px 0 36px;
+      color: var(--muted);
+      font: 11px var(--mono);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 680px) {
+      .page { width: min(100% - 36px, 520px); }
+      .masthead { padding: 22px 0; font-size: 9px; }
+      .intro { min-height: 380px; padding: 76px 0; }
+      h1 { font-size: clamp(4rem, 19vw, 7.3rem); }
+      h1 span:last-child { padding-left: 7vw; }
+      .intro-note { margin-top: 36px; }
+      .principle { grid-template-columns: 1fr; gap: 12px; padding: 42px 0; }
+      .number { margin-bottom: 16px; }
+      .copy { padding-top: 0; }
+      .footer { font-size: 9px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="masthead" aria-label="Paginakop">
+      <span>Persoonlijk manifest</span>
+      <span>Ontwerp voor verandering&nbsp; / &nbsp;01—05</span>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">Een intentie voor mijn werk</p>
+      <h1 id="page-title"><span>Ik zal</span><span>veranderen.</span></h1>
+      <p class="intro-note">Vijf waarden als kompas voor het werk dat ik maak en de keuzes die ik daarin maak.</p>
+    </section>
+
+    <div class="manifest">
+      <section class="principle" aria-labelledby="transparant">
+        <div class="principle-heading">
+          <span class="number">01 / 05</span>
+          <h2 id="transparant">Transparant<br>zal ik te werk gaan.</h2>
+        </div>
+        <div class="copy">
+          <p>Relevante bronnen vermeld ik en ik streef naar zo min mogelijk gebruik van artificiële intelligentie-tools. Als ze gebruikt zijn dan vermeld ik het gebruik ervan.</p>
+        </div>
+      </section>
+
+      <section class="principle" aria-labelledby="positief">
+        <div class="principle-heading">
+          <span class="number">02 / 05</span>
+          <h2 id="positief">Positief<br>zal ik blijven.</h2>
+        </div>
+        <div class="copy">
+          <p>In een wereld die zwaar kan aanvoelen wil ik mijn creativiteit inzetten om te proberen een positieve verandering teweeg te brengen. Dat betekent niet dat ik geen serieuze onderwerpen onder de aandacht wil brengen, maar eerder dat ik mensen wil inspireren en motiveren om een eigen steentje bij te dragen en hen het gevoel geven dat dat een positieve invloed kan hebben.</p>
+        </div>
+      </section>
+
+      <section class="principle" aria-labelledby="creatief">
+        <div class="principle-heading">
+          <span class="number">03 / 05</span>
+          <h2 id="creatief">Creatief<br>zal ik zijn.</h2>
+        </div>
+        <div class="copy">
+          <p>Ik wil vernieuwend werk maken. Ik wil mezelf hierin uitdagen en mijn eigen ideeën gebruiken om tot nieuwe inzichten en uitkomsten te komen. Mijn ontwerpen mogen allerlei dingen zijn, maar zeker niet voorspelbaar.</p>
+        </div>
+      </section>
+
+      <section class="principle" aria-labelledby="beschermen">
+        <div class="principle-heading">
+          <span class="number">04 / 05</span>
+          <h2 id="beschermen">Beschermen<br>zal ik mezelf.</h2>
+        </div>
+        <div class="copy">
+          <p>Omdat het voor mij belangrijk is om plezier te behouden in het werk dat ik doe, zal ik goed opletten of een opdracht wel past bij mijn normen, waarden en interesses en niet te veel werk tegelijk op me nemen. Ook zal ik ervoor zorgen dat ik voordat ik toezeg, een goed gesprek heb met de opdrachtgever, om er zeker van te zijn dat we op één lijn zitten. Zo creëer ik een duidelijk beeld van wat er moet gebeuren, behoud ik plezier in mijn job en kan ik de best mogelijke ontwerpen afleveren.</p>
+        </div>
+      </section>
+
+      <section class="principle" aria-labelledby="bewust">
+        <div class="principle-heading">
+          <span class="number">05 / 05</span>
+          <h2 id="bewust">Bewust<br>zal ik zijn.</h2>
+        </div>
+        <div class="copy">
+          <p>Ik zal stilstaan bij de keuzes die ik maak en hun impact. Ik vind het belangrijk om de planeet zo min mogelijk aan te tasten en zal waar ik de kans en ruimte heb streven naar het maken van duurzame keuzes. Zo wil ik bijdragen aan het terugdringen van klimaatverandering.</p>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <span>Mijn waarden, mijn richting.</span>
+      <span>Blijf bewust. Blijf maken.</span>
+    </footer>
+  </main>
+</body>
+</html>
