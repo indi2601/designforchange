@@ -6,161 +6,44 @@
   <meta name="theme-color" content="#050706">
   <meta name="description" content="Een persoonlijk manifest over transparant, positief, creatief, bewust en met zorg werken.">
   <title>Manifest — ontwerp voor verandering</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      color-scheme: dark;
-      --black: #050706;
-      --turquoise: #55f2d0;
-      --muted: #a4c9bf;
-      --line: rgba(85, 242, 208, .24);
-      --mono: "DM Mono", monospace;
-      --sans: "Manrope", sans-serif;
-    }
-
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      background: var(--black);
-      color: var(--turquoise);
-      font-family: var(--sans);
-      -webkit-font-smoothing: antialiased;
+      padding: 24px;
+      background: #050706;
+      color: #55f2d0;
+      font-family: Helvetica, Arial, sans-serif;
+      line-height: 1.6;
     }
-    ::selection { color: var(--black); background: var(--turquoise); }
-
     .page {
-      width: min(100% - 48px, 1120px);
+      width: min(100%, 760px);
       margin: 0 auto;
     }
-    .masthead {
+    .masthead, .footer {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      padding: 30px 0;
-      border-bottom: 1px solid var(--line);
-      font: 11px var(--mono);
-      letter-spacing: .12em;
-      text-transform: uppercase;
+      gap: 16px;
+      padding: 16px 0;
+      color: #a4c9bf;
+      font-size: 13px;
     }
-    .masthead span:last-child { color: var(--muted); }
-
-    .intro {
-      min-height: 490px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 88px 0 96px;
-      position: relative;
-    }
-    .eyebrow {
-      margin: 0 0 28px;
-      font: 12px var(--mono);
-      letter-spacing: .15em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    h1 {
-      max-width: 930px;
-      margin: 0;
-      font-size: clamp(4.5rem, 13.2vw, 11rem);
-      line-height: .82;
-      letter-spacing: -.105em;
-      font-weight: 700;
-    }
-    h1 span { display: block; }
-    h1 span:last-child { padding-left: clamp(0px, 12vw, 140px); }
-    .intro-note {
-      align-self: flex-end;
-      max-width: 240px;
-      margin: 48px 4% 0 0;
-      color: var(--muted);
-      font: 12px/1.7 var(--mono);
-    }
-
-    .manifest {
-      border-top: 1px solid var(--line);
-    }
+    .masthead { border-bottom: 1px solid rgba(85, 242, 208, .24); }
+    .intro { padding: 56px 0; }
+    .eyebrow { color: #a4c9bf; }
+    h1 { font-size: clamp(48px, 10vw, 88px); line-height: 1; }
+    h2 { font-size: 28px; line-height: 1.2; }
     .principle {
-      display: grid;
-      grid-template-columns: minmax(200px, .8fr) 1.2fr;
-      gap: clamp(32px, 8vw, 120px);
-      padding: clamp(42px, 7vw, 86px) 0;
-      border-bottom: 1px solid var(--line);
+      padding: 28px 0;
+      border-top: 1px solid rgba(85, 242, 208, .24);
     }
-    .principle-heading { margin: 0; }
-    .number {
-      display: block;
-      margin-bottom: 24px;
-      color: var(--muted);
-      font: 12px var(--mono);
-      letter-spacing: .12em;
-    }
-    h2 {
-      margin: 0;
-      font-size: clamp(2rem, 4vw, 3.8rem);
-      line-height: .98;
-      letter-spacing: -.07em;
-      font-weight: 600;
-    }
-    .copy {
-      max-width: 610px;
-      padding-top: 34px;
-      color: #d3e6e1;
-      font-size: clamp(1rem, 1.45vw, 1.2rem);
-      line-height: 1.85;
-      letter-spacing: -.025em;
-    }
-    .copy p { margin: 0; }
-    .gif-reference {
-      margin: 24px 0 0;
-      font: 11px/1.65 var(--mono);
-      letter-spacing: 0;
-    }
-    .gif-link {
-      display: inline-block;
-      margin-bottom: 10px;
-    }
-    .gif-link img {
-      display: block;
-      width: min(100%, 360px);
-      max-height: 260px;
-      border: 1px solid var(--line);
-      object-fit: cover;
-    }
-    .gif-reference figcaption { color: var(--muted); }
-    .gif-reference a {
-      color: var(--turquoise);
-      text-decoration-thickness: 1px;
-      text-underline-offset: 3px;
-    }
-    .footer {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      padding: 28px 0 36px;
-      color: var(--muted);
-      font: 11px var(--mono);
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-
-    @media (max-width: 680px) {
-      .page { width: min(100% - 36px, 520px); }
-      .masthead { padding: 22px 0; font-size: 9px; }
-      .intro { min-height: 380px; padding: 76px 0; }
-      h1 { font-size: clamp(4rem, 19vw, 7.3rem); }
-      h1 span:last-child { padding-left: 7vw; }
-      .intro-note { margin-top: 36px; }
-      .principle { grid-template-columns: 1fr; gap: 12px; padding: 42px 0; }
-      .number { margin-bottom: 16px; }
-      .copy { padding-top: 0; }
-      .footer { font-size: 9px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
+    .number { color: #a4c9bf; font-size: 13px; }
+    .copy { color: #d3e6e1; }
+    .footer { border-top: 1px solid rgba(85, 242, 208, .24); }
+    @media (max-width: 520px) {
+      body { padding: 18px; }
+      .masthead, .footer { flex-direction: column; }
+      .intro { padding: 36px 0; }
     }
   </style>
 </head>
@@ -173,88 +56,48 @@
 
     <section class="intro" aria-labelledby="page-title">
       <p class="eyebrow">Een intentie voor mijn werk</p>
-      <h1 id="page-title"><span>Ik zal</span><span>veranderen.</span></h1>
+      <h1 id="page-title">Ik zal veranderen.</h1>
       <p class="intro-note">Vijf waarden als kompas voor het werk dat ik maak en de keuzes die ik daarin maak.</p>
     </section>
 
     <div class="manifest">
       <section class="principle" aria-labelledby="transparant">
-        <div class="principle-heading">
-          <span class="number">01 / 05</span>
-          <h2 id="transparant">Transparant<br>zal ik te werk gaan.</h2>
-        </div>
+        <span class="number">01 / 05</span>
+        <h2 id="transparant">Transparant<br>zal ik te werk gaan.</h2>
         <div class="copy">
           <p>Relevante bronnen vermeld ik en ik streef naar zo min mogelijk gebruik van artificiële intelligentie-tools. Als ze gebruikt zijn dan vermeld ik het gebruik ervan.</p>
-          <figure class="gif-reference">
-            <a class="gif-link" href="https://giphy.com/gifs/selim-helal-selimhelal-cat-jlXdyF4265opIFb6ZE" target="_blank" rel="noopener noreferrer" aria-label="Bekijk de GIF op GIPHY">
-              <img src="https://media.giphy.com/media/jlXdyF4265opIFb6ZE/giphy.gif" alt="GIF bij de waarde Transparant">
-            </a>
-            <figcaption>APA: Selim Helal. (z.d.). [GIF van een kat]. GIPHY. <a href="https://giphy.com/gifs/selim-helal-selimhelal-cat-jlXdyF4265opIFb6ZE" target="_blank" rel="noopener noreferrer">https://giphy.com/gifs/selim-helal-selimhelal-cat-jlXdyF4265opIFb6ZE</a></figcaption>
-          </figure>
         </div>
       </section>
 
       <section class="principle" aria-labelledby="positief">
-        <div class="principle-heading">
-          <span class="number">02 / 05</span>
-          <h2 id="positief">Positief<br>zal ik blijven.</h2>
-        </div>
+        <span class="number">02 / 05</span>
+        <h2 id="positief">Positief<br>zal ik blijven.</h2>
         <div class="copy">
           <p>In een wereld die zwaar kan aanvoelen wil ik mijn creativiteit inzetten om te proberen een positieve verandering teweeg te brengen. Dat betekent niet dat ik geen serieuze onderwerpen onder de aandacht wil brengen, maar eerder dat ik mensen wil inspireren en motiveren om een eigen steentje bij te dragen en hen het gevoel geven dat dat een positieve invloed kan hebben.</p>
-          <figure class="gif-reference">
-            <a class="gif-link" href="https://giphy.com/gifs/126bpm-dancingatclub-ujTVMASREzuRbH6zy5" target="_blank" rel="noopener noreferrer" aria-label="Bekijk de GIF op GIPHY">
-              <img src="https://media.giphy.com/media/ujTVMASREzuRbH6zy5/giphy.gif" alt="GIF van dansen, bij de waarde Positief">
-            </a>
-            <figcaption>APA: 126bpm. (z.d.). [GIF van dansen in een club]. GIPHY. <a href="https://giphy.com/gifs/126bpm-dancingatclub-ujTVMASREzuRbH6zy5" target="_blank" rel="noopener noreferrer">https://giphy.com/gifs/126bpm-dancingatclub-ujTVMASREzuRbH6zy5</a></figcaption>
-          </figure>
         </div>
       </section>
 
       <section class="principle" aria-labelledby="creatief">
-        <div class="principle-heading">
-          <span class="number">03 / 05</span>
-          <h2 id="creatief">Creatief<br>zal ik zijn.</h2>
-        </div>
+        <span class="number">03 / 05</span>
+        <h2 id="creatief">Creatief<br>zal ik zijn.</h2>
         <div class="copy">
           <p>Ik wil vernieuwend werk maken. Ik wil mezelf hierin uitdagen en mijn eigen ideeën gebruiken om tot nieuwe inzichten en uitkomsten te komen. Mijn ontwerpen mogen allerlei dingen zijn, maar zeker niet voorspelbaar.</p>
-          <figure class="gif-reference">
-            <a class="gif-link" href="https://giphy.com/gifs/again-retirement-porch-ZQZeTKlFX7xwA" target="_blank" rel="noopener noreferrer" aria-label="Bekijk de GIF op GIPHY">
-              <img src="https://media.giphy.com/media/ZQZeTKlFX7xwA/giphy.gif" alt="GIF bij de waarde Creatief">
-            </a>
-            <figcaption>APA: Again. (z.d.). [GIF]. GIPHY. <a href="https://giphy.com/gifs/again-retirement-porch-ZQZeTKlFX7xwA" target="_blank" rel="noopener noreferrer">https://giphy.com/gifs/again-retirement-porch-ZQZeTKlFX7xwA</a></figcaption>
-          </figure>
         </div>
       </section>
 
       <section class="principle" aria-labelledby="beschermen">
-        <div class="principle-heading">
-          <span class="number">04 / 05</span>
-          <h2 id="beschermen">Beschermen<br>zal ik mezelf.</h2>
-        </div>
+        <span class="number">04 / 05</span>
+        <h2 id="beschermen">Beschermen<br>zal ik mezelf.</h2>
         <div class="copy">
           <p>Omdat het voor mij belangrijk is om plezier te behouden in het werk dat ik doe, zal ik goed opletten of een opdracht wel past bij mijn normen, waarden en interesses en niet te veel werk tegelijk op me nemen. Ook zal ik ervoor zorgen dat ik voordat ik toezeg, een goed gesprek heb met de opdrachtgever, om er zeker van te zijn dat we op één lijn zitten. Zo creëer ik een duidelijk beeld van wat er moet gebeuren, behoud ik plezier in mijn job en kan ik de best mogelijke ontwerpen afleveren.</p>
-          <figure class="gif-reference">
-            <a class="gif-link" href="https://giphy.com/gifs/the-lord-of-rings-our-S6sZaHdqsGYFO" target="_blank" rel="noopener noreferrer" aria-label="Bekijk de GIF op GIPHY">
-              <img src="https://media.giphy.com/media/S6sZaHdqsGYFO/giphy.gif" alt="GIF bij de waarde Beschermen en grenzen stellen">
-            </a>
-            <figcaption>APA: The Lord of the Rings. (z.d.). [GIF]. GIPHY. <a href="https://giphy.com/gifs/the-lord-of-rings-our-S6sZaHdqsGYFO" target="_blank" rel="noopener noreferrer">https://giphy.com/gifs/the-lord-of-rings-our-S6sZaHdqsGYFO</a></figcaption>
-          </figure>
         </div>
       </section>
 
       <section class="principle" aria-labelledby="bewust">
-        <div class="principle-heading">
-          <span class="number">05 / 05</span>
-          <h2 id="bewust">Bewust<br>zal ik zijn.</h2>
-        </div>
+        <span class="number">05 / 05</span>
+        <h2 id="bewust">Bewust<br>zal ik zijn.</h2>
         <div class="copy">
           <p>Ik zal stilstaan bij de keuzes die ik maak en hun impact. Ik vind het belangrijk om de planeet zo min mogelijk aan te tasten en zal waar ik de kans en ruimte heb streven naar het maken van duurzame keuzes. Zo wil ik bijdragen aan het terugdringen van klimaatverandering.</p>
-          <figure class="gif-reference">
-            <a class="gif-link" href="https://giphy.com/gifs/pingu-OFz7vWJ5CudCDpGLG5" target="_blank" rel="noopener noreferrer" aria-label="Bekijk de GIF op GIPHY">
-              <img src="https://media.giphy.com/media/OFz7vWJ5CudCDpGLG5/giphy.gif" alt="GIF van Pingu bij de waarde Bewust">
-            </a>
-            <figcaption>APA: Pingu. (z.d.). [GIF]. GIPHY. <a href="https://giphy.com/gifs/pingu-OFz7vWJ5CudCDpGLG5" target="_blank" rel="noopener noreferrer">https://giphy.com/gifs/pingu-OFz7vWJ5CudCDpGLG5</a></figcaption>
-          </figure>
         </div>
       </section>
     </div>
