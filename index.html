@@ -3,143 +3,205 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#050706">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Een persoonlijk manifest over transparant, positief, creatief, bewust en met zorg werken.">
   <title>Manifest</title>
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 24px;
-      background: #050706;
-      color: #fff;
+      background: #fff;
+      color: #000;
       font-family: Helvetica, Arial, sans-serif;
-      line-height: 1.6;
+      line-height: 1.45;
     }
-    .page { width: min(100%, 760px); margin: 0 auto; }
-    .masthead {
-      padding: 20px 0;
-      color: #fff;
-      font-size: clamp(28px, 5vw, 42px);
-      font-weight: 700;
-      text-align: center;
+
+    /* Dunne gridlijnen op de achtergrond */
+    .page {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 0 24px;
+      background-image: linear-gradient(to right, #eee 1px, transparent 1px);
+      background-size: calc((100% - 48px) / 4) 100%;
+      background-position: 24px 0;
     }
-    .principle {
-      width: min(100%, 560px);
+
+    .masthead { padding: 56px 0 40px; text-align: center; }
+    h1 {
       margin: 0;
-      padding: 28px 0;
-      text-align: left;
+      font-size: clamp(38px, 7vw, 92px);
+      font-weight: 400;
+      letter-spacing: -.04em;
+      line-height: 1;
     }
-    .principle:nth-child(even) { margin-left: auto; }
-    h2 { font-size: 28px; line-height: 1.2; text-align: center; }
-    .copy {
-      max-width: 560px;
-      margin: 0 auto;
-      color: #fff;
-      text-align: left;
+
+    /* 12-koloms grid */
+    .principle, .reflection, .footer {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
     }
-    .gif-reference { margin: 20px 0 0; font-size: 11px; line-height: 1.5; }
-    .gif-link { display: inline-block; margin-bottom: 8px; }
-    .gif-link img {
-      display: block;
-      width: min(100%, 360px);
-      height: 220px;
-      object-fit: cover;
-      margin: 0 auto;
+    .principle { align-items: start; padding: 36px 0; }
+
+    .text, .gif-reference { grid-row: 1; padding: 0 12px; }
+    .text { outline: none; }
+    .text:focus-visible { outline: 1px solid #000; }
+    .number { display: block; margin-bottom: 8px; font: 12px "Courier New", monospace; }
+    h2 {
+      margin: 0 0 14px;
+      font-size: clamp(22px, 2.4vw, 34px);
+      font-weight: 400;
+      letter-spacing: -.02em;
+      line-height: 1.08;
     }
-    .gif-reference figcaption { color: #fff; overflow-wrap: anywhere; }
-    .gif-reference a { color: #fff; }
-    .reflection {
-      padding: 28px 0;
-      border-top: 1px solid rgba(255, 255, 255, .3);
-      text-align: left;
-    }
-    .reflection h2 { text-align: center; }
-    .reflection-copy { max-width: 560px; margin: 0 auto; }
-    .reflection-copy p { margin: 0 0 1.25em; }
-    .reflection-copy p:last-child { margin-bottom: 0; }
-    .footer {
-      padding: 20px 0;
-      color: #fff;
+    .text p { margin: 0; font-size: 14px; }
+
+    /* "Random" plaatsing: tekst en bijbehorende GIF naast elkaar */
+    .p1 .text { grid-column: 1 / span 4; }
+    .p1 .gif-reference { grid-column: 5 / span 4; }
+    .p2 .text { grid-column: 8 / span 4; }
+    .p2 .gif-reference { grid-column: 4 / span 4; }
+    .p3 .text { grid-column: 3 / span 4; }
+    .p3 .gif-reference { grid-column: 7 / span 4; }
+    .p4 .text { grid-column: 7 / span 5; }
+    .p4 .gif-reference { grid-column: 3 / span 4; }
+    .p5 .text { grid-column: 2 / span 4; }
+    .p5 .gif-reference { grid-column: 6 / span 4; }
+
+    /* GIF + APA verborgen tot hover */
+    .gif-reference {
+      margin: 0;
       font-size: 11px;
-      text-align: center;
-      border-top: 1px solid rgba(255, 255, 255, .3);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .15s, visibility 0s .4s;
     }
-    @media (max-width: 520px) {
-      body { padding: 18px; }
-      .gif-link img { height: 200px; }
-      .principle:nth-child(even) { margin-left: auto; }
+    .principle:has(.text:hover) .gif-reference,
+    .gif-reference:hover,
+    .principle:focus-within .gif-reference {
+      opacity: 1;
+      visibility: visible;
+      transition-delay: 0s;
+    }
+    .gif-reference img {
+      display: block;
+      width: 100%;
+      height: 240px;
+      object-fit: contain;
+      object-position: left top;
+    }
+    figcaption { margin-top: 8px; overflow-wrap: anywhere; }
+    a { color: #000; }
+
+    .reflection { margin-top: 80px; padding: 56px 0; border-top: 1px solid #000; }
+    .reflection h2 { grid-column: 2 / span 3; padding: 0 12px; align-self: start; }
+    .reflection-copy { grid-column: 6 / span 5; padding: 0 12px; font-size: 14px; }
+    .reflection-copy p { margin: 0 0 1.25em; }
+
+    .footer { padding: 20px 0 40px; border-top: 1px solid #000; font-size: 11px; }
+    .footer p { grid-column: 6 / span 6; margin: 0; padding: 0 12px; }
+
+    /* Grote pixelcursor */
+    .cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 102px;
+      height: 138px;
+      pointer-events: none;
+      z-index: 999;
+      display: none;
+    }
+    .has-cursor, .has-cursor * { cursor: none !important; }
+    .has-cursor .cursor.visible { display: block; }
+
+    /* Tablet en telefoon: onder elkaar, tik om de GIF te zien */
+    @media (max-width: 800px) {
+      .page { padding: 0 18px; background: none; }
+      .principle, .reflection, .footer { display: block; }
+      .text, .gif-reference { width: 82%; padding: 0; }
+      .p2 .text, .p4 .text, .p2 .gif-reference, .p4 .gif-reference { margin-left: auto; }
+      .gif-reference { display: none; margin-top: 16px; }
+      .principle:has(.text:hover) .gif-reference,
+      .principle:focus-within .gif-reference { display: block; }
+      .reflection h2, .reflection-copy, .footer p { padding: 0; }
     }
   </style>
 </head>
 <body>
   <main class="page">
-    <header class="masthead" aria-label="Paginakop">Persoonlijk manifest</header>
+    <header class="masthead">
+      <h1>Persoonlijk manifest</h1>
+    </header>
 
     <div class="manifest">
-      <section class="principle" aria-labelledby="transparant">
-        <h2 id="transparant">1. Transparant<br>zal ik te werk gaan.</h2>
-        <div class="copy">
+      <section class="principle p1" aria-labelledby="transparant">
+        <div class="text" tabindex="0">
+          <span class="number">01.</span>
+          <h2 id="transparant">Transparant<br>zal ik te werk gaan.</h2>
           <p>Relevante bronnen vermeld ik en ik streef naar zo min mogelijk gebruik van artificiële intelligentie-tools. Als ze gebruikt zijn dan vermeld ik het gebruik ervan.</p>
-          <figure class="gif-reference">
-            <a class="gif-link" href="https://giphy.com/gifs/selim-helal-selimhelal-cat-jlXdyF4265opIFb6ZE" target="_blank" rel="noopener noreferrer" aria-label="Bekijk de GIF op GIPHY">
-              <img src="https://media.giphy.com/media/jlXdyF4265opIFb6ZE/giphy.gif" alt="GIF bij Transparant">
-            </a>
-            <figcaption>Selim Helal. (z.d.). [GIF]. GIPHY. <a href="https://giphy.com/gifs/selim-helal-selimhelal-cat-jlXdyF4265opIFb6ZE" target="_blank" rel="noopener noreferrer">https://giphy.com/gifs/selim-helal-selimhelal-cat-jlXdyF4265opIFb6ZE</a></figcaption>
-          </figure>
         </div>
+        <figure class="gif-reference">
+          <a href="https://giphy.com/gifs/selim-helal-selimhelal-cat-jlXdyF4265opIFb6ZE" target="_blank" rel="noopener noreferrer" aria-label="Bekijk de GIF op GIPHY">
+            <img src="https://media.giphy.com/media/jlXdyF4265opIFb6ZE/giphy.gif" alt="GIF bij Transparant">
+          </a>
+          <figcaption>Selim Helal. (z.d.). [GIF]. GIPHY. <a href="https://giphy.com/gifs/selim-helal-selimhelal-cat-jlXdyF4265opIFb6ZE" target="_blank" rel="noopener noreferrer">https://giphy.com/gifs/selim-helal-selimhelal-cat-jlXdyF4265opIFb6ZE</a></figcaption>
+        </figure>
       </section>
 
-      <section class="principle" aria-labelledby="positief">
-        <h2 id="positief">2. Positief<br>zal ik blijven.</h2>
-        <div class="copy">
+      <section class="principle p2" aria-labelledby="positief">
+        <div class="text" tabindex="0">
+          <span class="number">02.</span>
+          <h2 id="positief">Positief<br>zal ik blijven.</h2>
           <p>In een wereld die zwaar kan aanvoelen wil ik mijn creativiteit inzetten om te proberen een positieve verandering teweeg te brengen. Dat betekent niet dat ik geen serieuze onderwerpen onder de aandacht wil brengen, maar eerder dat ik mensen wil inspireren en motiveren om een eigen steentje bij te dragen en hen het gevoel geven dat dat een positieve invloed kan hebben.</p>
-          <figure class="gif-reference">
-            <a class="gif-link" href="https://giphy.com/gifs/126bpm-dancingatclub-ujTVMASREzuRbH6zy5" target="_blank" rel="noopener noreferrer" aria-label="Bekijk de GIF op GIPHY">
-              <img src="https://media.giphy.com/media/ujTVMASREzuRbH6zy5/giphy.gif" alt="GIF bij Positief">
-            </a>
-            <figcaption>126bpm. (z.d.). [GIF]. GIPHY. <a href="https://giphy.com/gifs/126bpm-dancingatclub-ujTVMASREzuRbH6zy5" target="_blank" rel="noopener noreferrer">https://giphy.com/gifs/126bpm-dancingatclub-ujTVMASREzuRbH6zy5</a></figcaption>
-          </figure>
         </div>
+        <figure class="gif-reference">
+          <a href="https://giphy.com/gifs/126bpm-dancingatclub-ujTVMASREzuRbH6zy5" target="_blank" rel="noopener noreferrer" aria-label="Bekijk de GIF op GIPHY">
+            <img src="https://media.giphy.com/media/ujTVMASREzuRbH6zy5/giphy.gif" alt="GIF bij Positief">
+          </a>
+          <figcaption>126bpm. (z.d.). [GIF]. GIPHY. <a href="https://giphy.com/gifs/126bpm-dancingatclub-ujTVMASREzuRbH6zy5" target="_blank" rel="noopener noreferrer">https://giphy.com/gifs/126bpm-dancingatclub-ujTVMASREzuRbH6zy5</a></figcaption>
+        </figure>
       </section>
 
-      <section class="principle" aria-labelledby="creatief">
-        <h2 id="creatief">3. Creatief<br>zal ik zijn.</h2>
-        <div class="copy">
+      <section class="principle p3" aria-labelledby="creatief">
+        <div class="text" tabindex="0">
+          <span class="number">03.</span>
+          <h2 id="creatief">Creatief<br>zal ik zijn.</h2>
           <p>Ik wil vernieuwend werk maken. Ik wil mezelf hierin uitdagen en mijn eigen ideeën gebruiken om tot nieuwe inzichten en uitkomsten te komen. Mijn ontwerpen mogen allerlei dingen zijn, maar zeker niet voorspelbaar.</p>
-          <figure class="gif-reference">
-            <a class="gif-link" href="https://giphy.com/gifs/again-retirement-porch-ZQZeTKlFX7xwA" target="_blank" rel="noopener noreferrer" aria-label="Bekijk de GIF op GIPHY">
-              <img src="https://media.giphy.com/media/ZQZeTKlFX7xwA/giphy.gif" alt="GIF bij Creatief">
-            </a>
-            <figcaption>Again. (z.d.). [GIF]. GIPHY. <a href="https://giphy.com/gifs/again-retirement-porch-ZQZeTKlFX7xwA" target="_blank" rel="noopener noreferrer">https://giphy.com/gifs/again-retirement-porch-ZQZeTKlFX7xwA</a></figcaption>
-          </figure>
         </div>
+        <figure class="gif-reference">
+          <a href="https://giphy.com/gifs/again-retirement-porch-ZQZeTKlFX7xwA" target="_blank" rel="noopener noreferrer" aria-label="Bekijk de GIF op GIPHY">
+            <img src="https://media.giphy.com/media/ZQZeTKlFX7xwA/giphy.gif" alt="GIF bij Creatief">
+          </a>
+          <figcaption>Again. (z.d.). [GIF]. GIPHY. <a href="https://giphy.com/gifs/again-retirement-porch-ZQZeTKlFX7xwA" target="_blank" rel="noopener noreferrer">https://giphy.com/gifs/again-retirement-porch-ZQZeTKlFX7xwA</a></figcaption>
+        </figure>
       </section>
 
-      <section class="principle" aria-labelledby="beschermen">
-        <h2 id="beschermen">4. Beschermen<br>zal ik mezelf.</h2>
-        <div class="copy">
+      <section class="principle p4" aria-labelledby="beschermen">
+        <div class="text" tabindex="0">
+          <span class="number">04.</span>
+          <h2 id="beschermen">Beschermen<br>zal ik mezelf.</h2>
           <p>Omdat het voor mij belangrijk is om plezier te behouden in het werk dat ik doe, zal ik goed opletten of een opdracht wel past bij mijn normen, waarden en interesses en niet te veel werk tegelijk op me nemen. Ook zal ik ervoor zorgen dat ik voordat ik toezeg, een goed gesprek heb met de opdrachtgever, om er zeker van te zijn dat we op één lijn zitten. Zo creëer ik een duidelijk beeld van wat er moet gebeuren, behoud ik plezier in mijn job en kan ik de best mogelijke ontwerpen afleveren.</p>
-          <figure class="gif-reference">
-            <a class="gif-link" href="https://giphy.com/gifs/the-lord-of-rings-our-S6sZaHdqsGYFO" target="_blank" rel="noopener noreferrer" aria-label="Bekijk de GIF op GIPHY">
-              <img src="https://media.giphy.com/media/S6sZaHdqsGYFO/giphy.gif" alt="GIF bij Beschermen">
-            </a>
-            <figcaption>The Lord of the Rings. (z.d.). [GIF]. GIPHY. <a href="https://giphy.com/gifs/the-lord-of-rings-our-S6sZaHdqsGYFO" target="_blank" rel="noopener noreferrer">https://giphy.com/gifs/the-lord-of-rings-our-S6sZaHdqsGYFO</a></figcaption>
-          </figure>
         </div>
+        <figure class="gif-reference">
+          <a href="https://giphy.com/gifs/the-lord-of-rings-our-S6sZaHdqsGYFO" target="_blank" rel="noopener noreferrer" aria-label="Bekijk de GIF op GIPHY">
+            <img src="https://media.giphy.com/media/S6sZaHdqsGYFO/giphy.gif" alt="GIF bij Beschermen">
+          </a>
+          <figcaption>The Lord of the Rings. (z.d.). [GIF]. GIPHY. <a href="https://giphy.com/gifs/the-lord-of-rings-our-S6sZaHdqsGYFO" target="_blank" rel="noopener noreferrer">https://giphy.com/gifs/the-lord-of-rings-our-S6sZaHdqsGYFO</a></figcaption>
+        </figure>
       </section>
 
-      <section class="principle" aria-labelledby="bewust">
-        <h2 id="bewust">5. Bewust<br>zal ik zijn.</h2>
-        <div class="copy">
+      <section class="principle p5" aria-labelledby="bewust">
+        <div class="text" tabindex="0">
+          <span class="number">05.</span>
+          <h2 id="bewust">Bewust<br>zal ik zijn.</h2>
           <p>Ik zal stilstaan bij de keuzes die ik maak en hun impact. Ik vind het belangrijk om de planeet zo min mogelijk aan te tasten en zal waar ik de kans en ruimte heb streven naar het maken van duurzame keuzes. Zo wil ik bijdragen aan het terugdringen van klimaatverandering.</p>
-          <figure class="gif-reference">
-            <a class="gif-link" href="https://giphy.com/gifs/pingu-OFz7vWJ5CudCDpGLG5" target="_blank" rel="noopener noreferrer" aria-label="Bekijk de GIF op GIPHY">
-              <img src="https://media.giphy.com/media/OFz7vWJ5CudCDpGLG5/giphy.gif" alt="GIF bij Bewust">
-            </a>
-            <figcaption>Pingu. (z.d.). [GIF]. GIPHY. <a href="https://giphy.com/gifs/pingu-OFz7vWJ5CudCDpGLG5" target="_blank" rel="noopener noreferrer">https://giphy.com/gifs/pingu-OFz7vWJ5CudCDpGLG5</a></figcaption>
-          </figure>
         </div>
+        <figure class="gif-reference">
+          <a href="https://giphy.com/gifs/pingu-OFz7vWJ5CudCDpGLG5" target="_blank" rel="noopener noreferrer" aria-label="Bekijk de GIF op GIPHY">
+            <img src="https://media.giphy.com/media/OFz7vWJ5CudCDpGLG5/giphy.gif" alt="GIF bij Bewust">
+          </a>
+          <figcaption>Pingu. (z.d.). [GIF]. GIPHY. <a href="https://giphy.com/gifs/pingu-OFz7vWJ5CudCDpGLG5" target="_blank" rel="noopener noreferrer">https://giphy.com/gifs/pingu-OFz7vWJ5CudCDpGLG5</a></figcaption>
+        </figure>
       </section>
     </div>
 
@@ -156,8 +218,28 @@
     </section>
 
     <footer class="footer">
-      Deze website is gemaakt met behulp van GitHub Copilot. geen ai werd gebruikt voor het schrijven van deze tekst.
+      <p>Deze website is gemaakt met behulp van GitHub Copilot en Claude. Geen AI werd gebruikt voor het schrijven van deze tekst.</p>
     </footer>
   </main>
+
+  <!-- Pixelhand: 17 x 23 pixels, 6x vergroot -->
+  <svg class="cursor" viewBox="0 0 17 23" shape-rendering="crispEdges" aria-hidden="true">
+    <path fill="#fff" d="M5 0h2v1H5z M4 1h4v4H4z M4 5h6v1H4z M4 6h9v1H4z M4 7h11v1H4z M4 8h12v1H4z M4 9h13v2H4z M0 10h3v1H0z M0 11h17v2H0z M1 13h16v1H1z M2 14h15v2H2z M3 16h14v1H3z M3 17h13v1H3z M4 18h12v2H4z M5 20h10v3H5z"/>
+    <path fill="#000" d="M5 0h2v1H5z M4 1h1v13H4z M7 1h1v10H7z M8 5h2v1H8z M10 6h3v1h-3z M13 7h2v1h-2z M15 8h1v1h-1z M16 9h1v8h-1z M10 7h1v4h-1z M13 8h1v3h-1z M0 10h3v1H0z M0 11h1v2H0z M3 11h1v1H3z M1 13h1v1H1z M2 14h1v2H2z M3 16h1v2H3z M4 18h1v2H4z M5 20h1v2H5z M5 22h10v1H5z M14 20h1v2h-1z M15 17h1v3h-1z"/>
+  </svg>
+
+  <script>
+    // Alleen met een muis of trackpad
+    if (window.matchMedia('(pointer: fine)').matches) {
+      const cursor = document.querySelector('.cursor');
+      document.addEventListener('mousemove', (e) => {
+        document.documentElement.classList.add('has-cursor');
+        cursor.classList.add('visible');
+        // -36px zodat de top van de wijsvinger de klikplek is
+        cursor.style.transform = `translate(${e.clientX - 36}px, ${e.clientY}px)`;
+      });
+      document.documentElement.addEventListener('mouseleave', () => cursor.classList.remove('visible'));
+    }
+  </script>
 </body>
 </html>
