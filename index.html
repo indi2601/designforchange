@@ -38,7 +38,8 @@
     }
     .principle { align-items: start; padding: 36px 0; }
 
-    .text, .gif-reference { grid-row: 1; padding: 0 12px; }
+    /* Overal dezelfde ruimte tussen tekst en GIF */
+    .text, .gif-reference { grid-row: 1; padding: 0 clamp(16px, 3vw, 48px); }
     .text { outline: none; }
     .text:focus-visible { outline: 1px solid #000; }
     .number, h2 {
@@ -116,7 +117,7 @@
       .principle, .reflection, .footer { display: block; }
       .text, .gif-reference { width: 82%; padding: 0; }
       .p2 .text, .p4 .text, .p2 .gif-reference, .p4 .gif-reference { margin-left: auto; }
-      .gif-reference { display: none; margin-top: 16px; }
+      .gif-reference { display: none; margin-top: 40px; }
       .principle:has(.text:hover) .gif-reference,
       .principle:focus-within .gif-reference { display: block; }
       .reflection h2, .reflection-copy { padding: 0; }
